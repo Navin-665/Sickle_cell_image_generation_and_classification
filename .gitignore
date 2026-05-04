@@ -10,8 +10,7 @@ venv/
 
 # Local runtime outputs
 outputs/
-data/low_data/
-data/synthetic/
+
 
 # Large model checkpoints
 *.pth
