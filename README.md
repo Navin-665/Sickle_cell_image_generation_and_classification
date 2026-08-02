@@ -68,6 +68,8 @@ Users can upload single-cell crops to our balanced ResNet18 model to receive a d
 
 The pipeline is decoupled into modular stages: Data Preparation, Generative Augmentation, Diagnostic Classification, and Interactive Evaluation.
 
+**Data Augmentation Strategy:** Initially, we have a highly imbalanced dataset of 120 Normal cell images and 40 Sickle cell images (a 3:1 ratio). We use the DSGAN to generate 80 synthetic Sickle cell images, which brings our training set to a perfectly balanced 1:1 ratio (120 Normal and 120 Sickle).
+
 ```mermaid
 flowchart TD
     subgraph Data Layer ["1. Data Ingestion & Preparation"]
@@ -130,21 +132,21 @@ We evaluate the impact of our DSGAN augmentation strategy by comparing a baselin
 The synthetic data augmentation leads to a significant increase in Recall (catching 35% more true positive sickle cells) without drastically compromising Precision.
 
 <div align="center">
-  <img src="outputs/metrics_comparison.png" alt="Metrics Comparison" width="80%" />
+  <img src="working_images/metrics_comparison.png" alt="Metrics Comparison" width="80%" />
 </div>
 
 ### 2. Confusion Matrices
 The confusion matrix reveals that the balanced dataset significantly reduces False Negatives, the most critical error type in medical screening.
 
 <div align="center">
-  <img src="outputs/confusion_matrices.png" alt="Confusion Matrices" width="80%" />
+  <img src="working_images/confusion_matrices.png" alt="Confusion Matrices" width="80%" />
 </div>
 
 ### 3. Real vs. Synthetic Morphology Check
 A side-by-side comparison confirms that our generator successfully replicates the distinct morphology of crescent-shaped sickle cells while maintaining realistic background smear textures.
 
 <div align="center">
-  <img src="outputs/real_vs_synthetic.png" alt="Real vs Synthetic" width="80%" />
+  <img src="working_images/real_vs_synthetic.png" alt="Real vs Synthetic" width="80%" />
 </div>
 
 ---
