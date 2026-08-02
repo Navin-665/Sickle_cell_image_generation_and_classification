@@ -20,7 +20,7 @@ from . import config
 
 
 def train_dsgan(train_loader):
-    """Train the DSGAN (Generator + Multi-Scale Discriminator + Reconstructor)."""
+    
 
     # ── Build Models ───────────────────────────────────────────────────────
     G = Generator(config.Z_DIM, config.NUM_CLASSES, config.CHANNELS, config.GEN_FEATURES).to(config.DEVICE)
