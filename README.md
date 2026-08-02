@@ -74,7 +74,6 @@ The pipeline is decoupled into modular stages: Data Preparation, Generative Augm
 flowchart TD
     subgraph Data Layer ["1. Data Ingestion & Preparation"]
         B["Low-Data Imbalanced Split<br>120 Normal : 40 Sickle<br>3:1 Scarcity Ratio"]
-        D["Held-out Test Split<br>~24 Normal : ~169 Sickle"]
     end
 
     subgraph Generative Layer ["2. Supervised Generative Layer (DSGAN)"]
@@ -96,8 +95,7 @@ flowchart TD
 
     subgraph Diagnostic Layer ["4. Diagnostic Classifier & Evaluation"]
         K --> L["ResNet18 Classifier Engine"]
-        D --> M["Evaluation & Verification"]
-        L --> M
+        L --> M["Evaluation & Verification"]
         M --> N["Performance Metrics<br>Recall 0.45 → 0.80 (+35%)"]
     end
 
@@ -120,33 +118,6 @@ During training, the generator evolves from producing pure noise to rendering mo
 <br/>
 <div align="center">
   <img src="working_images/gan evidence.png" alt="GAN Training Evidence" width="80%" />
-</div>
-
----
-
-## 📊 Model Performance & Metrics
-
-We evaluate the impact of our DSGAN augmentation strategy by comparing a baseline ResNet18 model trained strictly on the imbalanced low-data regime versus one trained on the synthetic-balanced dataset.
-
-### 1. Classification Metrics Comparison
-The synthetic data augmentation leads to a significant increase in Recall (catching 35% more true positive sickle cells) without drastically compromising Precision.
-
-<div align="center">
-  <img src="working_images/metrics_comparison.png" alt="Metrics Comparison" width="80%" />
-</div>
-
-### 2. Confusion Matrices
-The confusion matrix reveals that the balanced dataset significantly reduces False Negatives, the most critical error type in medical screening.
-
-<div align="center">
-  <img src="working_images/confusion_matrices.png" alt="Confusion Matrices" width="80%" />
-</div>
-
-### 3. Real vs. Synthetic Morphology Check
-A side-by-side comparison confirms that our generator successfully replicates the distinct morphology of crescent-shaped sickle cells while maintaining realistic background smear textures.
-
-<div align="center">
-  <img src="working_images/real_vs_synthetic.png" alt="Real vs Synthetic" width="80%" />
 </div>
 
 ---
