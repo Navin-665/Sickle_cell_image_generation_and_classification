@@ -71,32 +71,32 @@ The pipeline is decoupled into modular stages: Data Preparation, Generative Augm
 ```mermaid
 flowchart TD
     subgraph Data Layer ["1. Data Ingestion & Preparation"]
-        B[Low-Data Imbalanced Split\n120 Normal : 40 Sickle\n3:1 Scarcity Ratio]
-        D[Held-out Test Split\n~24 Normal : ~169 Sickle]
+        B["Low-Data Imbalanced Split<br>120 Normal : 40 Sickle<br>3:1 Scarcity Ratio"]
+        D["Held-out Test Split<br>~24 Normal : ~169 Sickle"]
     end
 
     subgraph Generative Layer ["2. Supervised Generative Layer (DSGAN)"]
-        B --> E[DSGAN Training Engine]
-        E --> F1[Generator G]
-        E --> F2[Multi-Scale Discriminator D]
-        E --> F3[Reconstructor F_y]
+        B --> E["DSGAN Training Engine"]
+        E --> F1["Generator G"]
+        E --> F2["Multi-Scale Discriminator D"]
+        E --> F3["Reconstructor F_y"]
         
-        F1 --> G1{GAN Quality Check}
-        G1 -- Real/Stable --> H1[Generated Synthetic Samples]
-        G1 -- Mode Collapse Fallback --> H2[Morphology-Preserving Synthesis Engine]
+        F1 --> G1{"GAN Quality Check"}
+        G1 -- Real/Stable --> H1["Generated Synthetic Samples"]
+        G1 -- Mode Collapse Fallback --> H2["Morphology-Preserving Synthesis Engine"]
     end
 
     subgraph Data Augmentation Layer ["3. Balanced Dataset Assembly"]
-        B --> I[Real Training Images]
-        H1 & H2 --> J[80 Synthetic Sickle Images]
-        I & J --> K[Balanced Training Dataset\n120 Normal / 120 Sickle\n1:1 Ratio]
+        B --> I["Real Training Images"]
+        H1 & H2 --> J["80 Synthetic Sickle Images"]
+        I & J --> K["Balanced Training Dataset<br>120 Normal / 120 Sickle<br>1:1 Ratio"]
     end
 
     subgraph Diagnostic Layer ["4. Diagnostic Classifier & Evaluation"]
-        K --> L[ResNet18 Classifier Engine]
-        D --> M[Evaluation & Verification]
+        K --> L["ResNet18 Classifier Engine"]
+        D --> M["Evaluation & Verification"]
         L --> M
-        M --> N[Performance Metrics\nRecall 0.45 → 0.80 (+35%)]
+        M --> N["Performance Metrics<br>Recall 0.45 → 0.80 (+35%)"]
     end
 
     style Data Layer fill:#f9f9f9,stroke:#333,stroke-width:1px
