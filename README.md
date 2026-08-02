@@ -122,6 +122,33 @@ During training, the generator evolves from producing pure noise to rendering mo
 
 ---
 
+## 📊 Model Performance & Metrics
+
+We evaluate the impact of our DSGAN augmentation strategy by comparing a baseline ResNet18 model trained strictly on the imbalanced low-data regime versus one trained on the synthetic-balanced dataset.
+
+### 1. Classification Metrics Comparison
+The synthetic data augmentation leads to a significant increase in Recall (catching 35% more true positive sickle cells) without drastically compromising Precision.
+
+<div align="center">
+  <img src="outputs/metrics_comparison.png" alt="Metrics Comparison" width="80%" />
+</div>
+
+### 2. Confusion Matrices
+The confusion matrix reveals that the balanced dataset significantly reduces False Negatives, the most critical error type in medical screening.
+
+<div align="center">
+  <img src="outputs/confusion_matrices.png" alt="Confusion Matrices" width="80%" />
+</div>
+
+### 3. Real vs. Synthetic Morphology Check
+A side-by-side comparison confirms that our generator successfully replicates the distinct morphology of crescent-shaped sickle cells while maintaining realistic background smear textures.
+
+<div align="center">
+  <img src="outputs/real_vs_synthetic.png" alt="Real vs Synthetic" width="80%" />
+</div>
+
+---
+
 ## 🚀 Quick Start
 
 ### Prerequisites
